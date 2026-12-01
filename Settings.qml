@@ -12,6 +12,7 @@ import qs.Common
 import qs.Modules.Plugins
 import qs.Services
 import qs.Widgets
+import qs.DCommon.Widgets
 
 PluginSettings {
     id: root
@@ -175,7 +176,7 @@ PluginSettings {
                             Layout.fillWidth: true
                         }
 
-                        DankActionButton {
+                        DActionButton {
                             iconName: "content_copy"
                             tooltipText: "Copy command"
                             onClicked: root.copyCommand(modelData.cmd)
@@ -190,7 +191,7 @@ PluginSettings {
                     spacing: Theme.spacingS
                     visible: modelData.warn !== ""
 
-                    DankIcon {
+                    DIcon {
                         name: "warning"
                         size: Theme.iconSizeSmall
                         color: Theme.warning
@@ -291,7 +292,7 @@ PluginSettings {
                             Layout.fillWidth: true
                         }
 
-                        DankActionButton {
+                        DActionButton {
                             iconName: "content_copy"
                             tooltipText: "Copy test command"
                             onClicked: root.copyCommand(modelData.cmd)
@@ -306,14 +307,14 @@ PluginSettings {
         width: parent.width
         spacing: Theme.spacingS
 
-        DankButton {
+        DButton {
             text: "Open repository"
             iconName: "code"
             Layout.fillWidth: true
             onClicked: root.openUrl("https://github.com/arqueon/dms-gaze-auth")
         }
 
-        DankButton {
+        DButton {
             text: "Official install guide"
             iconName: "open_in_new"
             Layout.fillWidth: true

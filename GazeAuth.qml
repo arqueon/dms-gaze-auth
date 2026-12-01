@@ -6,6 +6,7 @@ import qs.Common
 import qs.Modules.Plugins
 import qs.Services
 import qs.Widgets
+import qs.DCommon.Widgets
 
 PluginComponent {
     id: root
@@ -282,7 +283,7 @@ PluginComponent {
 
                     }
 
-                    DankActionButton {
+                    DActionButton {
                         iconName: root.busy ? "progress_activity" : "refresh"
                         tooltipText: "Refresh status"
                         enabled: !root.busy
@@ -312,7 +313,7 @@ PluginComponent {
                             anchors.rightMargin: Theme.spacingM
                             spacing: Theme.spacingS
 
-                            DankIcon {
+                            DIcon {
                                 name: modelData.icon
                                 size: Theme.iconSizeSmall + Theme.spacingXS
                                 color: modelData.ok ? Theme.success : Theme.warning
@@ -352,7 +353,7 @@ PluginComponent {
                     width: parent.width
                     spacing: Theme.spacingS
 
-                    DankButton {
+                    DButton {
                         text: root.doctorBusy ? "Running…" : "Run doctor"
                         iconName: "health_and_safety"
                         enabled: root.status.installed === "1" && !root.doctorBusy
@@ -360,7 +361,7 @@ PluginComponent {
                         onClicked: root.runDoctor()
                     }
 
-                    DankButton {
+                    DButton {
                         text: "Manage faces"
                         iconName: "face_retouching_natural"
                         enabled: root.status.gui_available === "1"
@@ -368,7 +369,7 @@ PluginComponent {
                         onClicked: root.openGazeGui()
                     }
 
-                    DankButton {
+                    DButton {
                         text: "Install guide"
                         iconName: "open_in_new"
                         Layout.fillWidth: true
@@ -384,7 +385,7 @@ PluginComponent {
                     color: Theme.surfaceContainerHigh
                     visible: root.doctorOutput !== ""
 
-                    DankFlickable {
+                    DFlickable {
                         id: doctorFlickable
 
                         anchors.fill: parent
